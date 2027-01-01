@@ -1,0 +1,39 @@
+# Private credentials
+.env
+.env.*
+!.env.example
+*.key
+
+# Private user and expense data
+users.json
+people.json
+expenses.json
+api_expenses.json
+
+# Local backups
+*_backup.*
+app_before_postgresql.py
+app_backup.py
+
+# Migration script (keep locally)
+migrate_json_to_postgres.py
+
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Keep local setup and migration scripts private
+create_admin.py
+migrate_json_to_postgres_corrected.py
+
+# Do not upload the original JSON application
+app.py
+
+expenses.py

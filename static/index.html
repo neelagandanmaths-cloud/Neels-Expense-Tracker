@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<section id="loginPage" class="login-container">
+
+    <div class="login-card">
+
+        <h1>Expense Tracker</h1>
+        <p>Sign in to continue</p>
+
+        <form id="loginForm">
+
+            <label>Username</label>
+            <input
+                type="text"
+                id="loginUsername"
+                placeholder="Enter username"
+                autocomplete="username"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CHANGE PASSWORD ================= -->
+
+<section id="passwordPage" class="login-container hidden">
+
+    <div class="login-card">
+
+        <h1>Change Password</h1>
+
+        <p>You must change your temporary password before continuing.</p>
+
+        <form id="passwordForm">
+
+            <label>Current Password</label>
+            <input
+                type="password"
+                id="currentPassword"
+                required
+                autocomplete="current-password"
+            >
+
+            <label>New Password</label>
+            <input
+                type="password"
+                id="newPassword"
+                minlength="12"
+                required
+                autocomplete="new-password"
+            >
+
+            <label>Confirm New Password</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                minlength="12"
+                required
+                autocomplete="new-password"
+            >
+
+            <button type="submit">Change Password</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<div id="appPage" class="hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2>Expense Tracker</h2>
+
+        <div class="account-info">
+            <p id="sidebarUsername"></p>
+            <p id="sidebarRole"></p>
+        </div>
+
+        <nav>
+
+            <button type="button" onclick="goDashboard()">
+                Dashboard
+            </button>
+
+            <button type="button" onclick="openSidebarSection('addSection', showAdd)">
+                Add Expense
+            </button>
+
+            <button type="button" onclick="openSidebarSection('viewOptions', showViewOptions)">
+                View Expenses
+            </button>
+
+            <button type="button" id="editNavButton"
+                onclick="openSidebarSection('editSection', showEdit)">
+                Edit Expense
+            </button>
+
+            <button type="button" id="deleteNavButton"
+                onclick="openSidebarSection('deleteSection', showDelete)">
+                Delete Expense
+            </button>
+
+            <button type="button" id="peopleNavButton"
+                onclick="goPersonManagement()">
+                Person Management
+            </button>
+
+            <button type="button" id="usersNavButton"
+                onclick="openSidebarSection('userManagementSection', showUserManagement)">
+                User Management
+            </button>
+
+            <button type="button" onclick="logout()" class="logout-button">
+                Logout
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <header>
+            <h1>Expense Tracker Dashboard</h1>
+            <p>Manage and monitor expenses</p>
+        </header>
+
+
+        <!-- DATE FILTER -->
+
+        <section class="form-section">
+
+            <h2>Filter Expenses by Date</h2>
+
+            <label>From Date</label>
+            <input type="date" id="fromDate">
+
+            <label>To Date</label>
+            <input type="date" id="toDate">
+
+            <button type="button" onclick="applyDateFilter()">
+                Apply Filter
+            </button>
+
+            <button type="button" onclick="clearDateFilter()">
+                Clear Filter
+            </button>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="summary">
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <h2 id="totalAmount">₹0.00</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Records</h3>
+                <h2 id="totalRecords">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- EXPENSE MANAGEMENT -->
+
+        <section class="form-section">
+
+            <h2>Expense Management</h2>
+
+            <div class="buttons">
+
+                <button type="button" onclick="showAdd()">Add</button>
+
+                <button type="button" onclick="showViewOptions()">View</button>
+
+                <button type="button" id="editActionButton" onclick="showEdit()">
+                    Edit
+                </button>
+
+                <button type="button" id="deleteActionButton" onclick="showDelete()">
+                    Delete
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERSON MANAGEMENT -->
+
+        <section id="personManagementSection" class="form-section">
+
+            <h2>Person Management</h2>
+
+            <button type="button" onclick="showAddPerson()">
+                Add Person
+            </button>
+
+            <button type="button" onclick="showDeletePerson()">
+                Delete Person
+            </button>
+
+        </section>
+
+
+        <!-- ADD PERSON -->
+
+        <section id="addPersonSection" class="form-section hidden">
+
+            <h2>Add New Person</h2>
+
+            <label>Person Name</label>
+
+            <input
+                type="text"
+                id="newPersonName"
+                placeholder="Enter person's name"
+                maxlength="50"
+            >
+
+            <button type="button" onclick="addPerson()">
+                Save Person
+            </button>
+
+        </section>
+
+
+        <!-- DELETE PERSON -->
+
+        <section id="deletePersonSection" class="form-section hidden">
+
+            <h2>Delete Person</h2>
+
+            <label>Select Person</label>
+
+            <select id="deletePersonSelect">
+                <option value="">Select Person</option>
+            </select>
+
+            <p>Existing expense records will be preserved.</p>
+
+            <button type="button" onclick="deletePerson()">
+                Remove Person
+            </button>
+
+        </section>
+
+
+        <!-- ADD EXPENSE -->
+
+        <section id="addSection" class="form-section hidden">
+
+            <h2>Add Expense</h2>
+
+            <form id="expenseForm">
+
+                <div id="adminPersonField">
+
+                    <label>Person</label>
+
+                    <select id="person" required>
+                        <option value="">Select Person</option>
+                    </select>
+
+                </div>
+
+                <p id="regularPersonName" class="hidden"></p>
+
+                <label>Amount</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <label>Category</label>
+
+                <input type="text" id="category" required>
+
+                <label>Date</label>
+
+                <input type="date" id="date" required>
+
+                <button type="submit">Save Expense</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- RECENT EXPENSES -->
+
+        <section id="expenseSection" class="form-section">
+
+            <h2>Recent Expenses (Last 5)</h2>
+
+            <div id="expenseList">
+                Loading expenses...
+            </div>
+
+        </section>
+
+
+        <!-- VIEW OPTIONS -->
+
+        <section id="viewOptions" class="form-section hidden">
+
+            <h2>View Expenses</h2>
+
+            <button type="button" onclick="viewAllExpenses()">
+                View All
+            </button>
+
+            <button type="button" onclick="showPersonView()">
+                View Particular Person
+            </button>
+
+            <div id="personViewSection" class="hidden">
+
+                <label>Select Person</label>
+
+                <select id="viewPerson">
+                    <option value="">Select Person</option>
+                </select>
+
+                <button type="button" onclick="viewPersonExpenses()">
+                    View Expenses
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- VIEW RESULTS -->
+
+        <section id="viewResults" class="form-section hidden">
+
+            <h2 id="viewResultTitle">Expenses</h2>
+
+            <div id="viewResultList"></div>
+
+        </section>
+
+
+        <!-- EDIT EXPENSE -->
+
+        <section id="editSection" class="form-section hidden">
+
+            <h2>Edit Expense</h2>
+
+            <label>Expense ID</label>
+
+            <input type="number" id="editId" min="1">
+
+            <button type="button" onclick="findExpense()">
+                Find Expense
+            </button>
+
+            <form id="editForm" class="hidden">
+
+                <label>Person</label>
+
+                <select id="editPerson" required>
+                    <option value="">Select Person</option>
+                </select>
+
+                <label>Amount</label>
+
+                <input
+                    type="number"
+                    id="editAmount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <label>Category</label>
+
+                <input type="text" id="editCategory" required>
+
+                <label>Date</label>
+
+                <input type="date" id="editDate" required>
+
+                <button type="submit">Update Expense</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- DELETE EXPENSE -->
+
+        <section id="deleteSection" class="form-section hidden">
+
+            <h2>Delete Expense</h2>
+
+            <label>Expense ID</label>
+
+            <input type="number" id="deleteId" min="1">
+
+            <button type="button" onclick="findDeleteExpense()">
+                Find Expense
+            </button>
+
+            <div id="deleteDetails"></div>
+
+        </section>
+
+
+        <!-- USER MANAGEMENT -->
+
+        <section id="userManagementSection" class="form-section hidden">
+
+            <h2>User Management</h2>
+
+            <p>Create login accounts for active people.</p>
+
+            <form id="createUserForm">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    id="newUsername"
+                    minlength="3"
+                    maxlength="50"
+                    required
+                >
+
+                <label>Select Person</label>
+
+                <select id="newUserPerson" required>
+                    <option value="">Select Person</option>
+                </select>
+
+                <label>Temporary Password</label>
+
+                <input
+                    type="password"
+                    id="temporaryPassword"
+                    minlength="12"
+                    required
+                    autocomplete="new-password"
+                >
+
+                <button type="submit">Create User Account</button>
+
+            </form>
+
+            <h3>Existing Accounts</h3>
+
+            <button type="button" onclick="loadUsers()">
+                Refresh Accounts
+            </button>
+
+            <div id="userList"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
